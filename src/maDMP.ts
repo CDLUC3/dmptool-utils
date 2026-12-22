@@ -590,7 +590,7 @@ const SQL_NARRATIVE_CUSTOM_SECTIONS = `
       LEFT JOIN versionedCustomQuestions vcq
         ON vcq.versionedTemplateCustomizationId = vtc.id
         AND vcq.versionedSectionType = 'CUSTOM'
-        AND vcq.versionedSectionId = vcs.id
+        AND vcq.versionedSectionId = vcs.customSectionId
         LEFT JOIN answers a
           ON a.versionedCustomSectionId = vcs.id
           AND a.versionedCustomQuestionId = vcq.id

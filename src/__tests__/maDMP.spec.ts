@@ -730,6 +730,14 @@ describe('planToDMPCommonStandard', () => {
       expect(customCalls).toHaveLength(2);
       customCalls.forEach(c => expect(c[2]).toEqual(['123', '7']));
 
+      const customSectionSql = customCalls
+        .map(c => String(c[1]))
+        .find(sql => sql.includes('versionedCustomSections vcs'));
+      expect(customSectionSql).toBeDefined();
+      expect(customSectionSql).toContain('vcq.versionedSectionId = vcs.customSectionId');
+      expect(customSectionSql).not.toContain('vcq.versionedSectionId = vcs.id');
+      expect(customSectionSql).toContain('a.versionedCustomSectionId = vcs.id');
+
       const firstSection = result?.dmp?.narrative?.template?.section[0];
       const customQuestion = firstSection?.question.find((q: { type: string }) => {
         return q.type === 'CUSTOM'
