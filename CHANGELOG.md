@@ -1,5 +1,8 @@
 # dmptool-utils CHANGELOG
 
+## Unreleased
+- Fixed `SQL_NARRATIVE_CUSTOM_SECTIONS` so custom questions in custom sections join on `versionedCustomSections.customSectionId`. Apollo stores the unversioned `customSections.id` in `versionedCustomQuestions.versionedSectionId`. The answers join still uses `versionedCustomSections.id`, matching the `answers.versionedCustomSectionId` foreign key.
+
 ## v2.3.0
 - Added `loadTemplateNarrative(rdsConnectionParams, versionedTemplateId)` to load a blank published Template (no Plan or answers) with its owner, sections and questions. Questions include their `requirementText`, `guidanceText`, `sampleText`, `useSampleTextAsDefault`, `required` and question `json` (e.g. the options for option based questions). Used by the dmptool-narrative-generator to download funder templates from the Funder Requirements page
 - Added the `TemplateNarrative`, `TemplateNarrativeSection`, `TemplateNarrativeQuestion` and `TemplateNarrativeOwner` interfaces
